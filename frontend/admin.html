@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - 🦇 GOTHAM ACADEMY OF ETHICAL HACKING 🦇</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="toast.css">
+</head>
+<body class="font-body antialiased min-h-screen flex flex-col relative bg-background text-foreground">
+  <div id="toast-container"></div>
+  <div class="relative z-10 flex flex-col min-h-screen">
+    <header class="sticky top-0 z-50 w-full border-b border-primary/20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div class="container flex h-14 items-center">
+        <div class="mr-4 flex items-center">
+          <a href="/" class="flex items-center space-x-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-primary"><path d="M12 2a9 9 0 0 0-9 9c0 3.9 2.5 7.2 6 8.5V14l-4 4h14l-4-4v5.5c3.5-1.3 6-4.6 6-8.5a9 9 0 0 0-9-9z" fill="currentColor"></path></svg>
+            <span class="hidden font-bold font-headline sm:inline-block">
+              🦇 GOTHAM ACADEMY OF ETHICAL HACKING 🦇
+            </span>
+          </a>
+        </div>
+        <nav class="hidden flex-1 items-center space-x-4 lg:flex">
+          <a href="/" class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Home</a>
+          <a href="/admin.html" class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Admin Panel</a>
+        </nav>
+        <div id="auth-container" class="flex flex-1 items-center justify-end space-x-4">
+          <!-- Auth state will be rendered here -->
+        </div>
+      </div>
+    </header>
+    <main class="flex-grow container mx-auto px-4 py-8">
+      <div id="admin-content" class="hidden">
+        <div class="space-y-8">
+          <section class="text-center">
+            <!-- ShieldCheck icon -->
+            <h1 class="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl font-headline mt-4">
+              Admin Panel
+            </h1>
+            <p class="mx-auto max-w-[700px] text-muted-foreground md:text-xl mt-4">
+              Welcome, Administrator. From here you can oversee the Academy.
+            </p>
+          </section>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            <div class="md:col-span-2">
+              <div class="card">
+                <div class="card-header flex flex-row items-center gap-4">
+                  <!-- Users icon -->
+                  <h2 class="card-title">Registered Operatives</h2>
+                </div>
+                <div class="card-content">
+                  <div class="rounded-lg border">
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>Username</th>
+                          <th>Email</th>
+                          <th class="text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="users-table-body">
+                        <!-- Users will be populated here -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title flex items-center gap-2">
+                    <!-- UserPlus icon -->
+                    Add New Operative
+                  </h2>
+                </div>
+                <form id="add-user-form">
+                  <div class="card-content space-y-4">
+                    <div class="space-y-2">
+                      <label for="new-username">Username</label>
+                      <input id="new-username" required placeholder="e.g. catwoman" class="input">
+                    </div>
+                    <div class="space-y-2">
+                      <label for="new-email">Email</label>
+                      <input id="new-email" type="email" required placeholder="agent@gotham.net" class="input">
+                    </div>
+                    <div class="space-y-2">
+                      <label for="new-password">Password</label>
+                      <input id="new-password" type="password" required placeholder="Min. 6 characters" class="input">
+                    </div>
+                  </div>
+                  <div class="card-footer">
+                    <button type="submit" id="add-user-button" class="w-full btn btn-primary">Create User</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="loading" class="flex items-center justify-center min-h-[calc(100vh-200px)]">
+        <!-- Loader icon -->
+      </div>
+      <div id="unauthorized" class="hidden text-center">
+          <h1 class="text-3xl font-bold text-destructive">Unauthorized Access</h1>
+          <p class="text-muted-foreground mt-2">You do not have permission to view this page.</p>
+          <a href="/" class="text-primary hover:underline mt-4 inline-block">Return to Home</a>
+      </div>
+    </main>
+    <footer class="w-full border-t border-primary/20 bg-background">
+      <div class="container flex flex-col items-center justify-center gap-4 py-8 md:h-24 md:flex-row md:py-0">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8 text-primary"><path d="M12 2a9 9 0 0 0-9 9c0 3.9 2.5 7.2 6 8.5V14l-4 4h14l-4-4v5.5c3.5-1.3 6-4.6 6-8.5a9 9 0 0 0-9-9z" fill="currentColor"></path></svg>
+        <p class="text-center text-sm leading-loose text-muted-foreground md:text-left">
+          © <span id="copyright-year"></span> 🦇 GOTHAM ACADEMY OF ETHICAL HACKING 🦇. All Rights Reserved. Stay in the shadows.
+        </p>
+      </div>
+    </footer>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js"></script>
+  <script src="toast.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

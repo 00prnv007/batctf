@@ -1,0 +1,17 @@
+# Exclude backend directory - we use serverless functions instead
+backend/
+backend/**
+
+# Exclude node_modules
+node_modules/
+**/node_modules/
+
+# Exclude development files
+*.log
+.env
+.env.*
+!.env.example
+
+# Exclude git files
+.git/
+.gitignore

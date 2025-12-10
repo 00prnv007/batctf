@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 15% 9%; /* Near-black with a hint of blue */
+    --foreground: 0 0% 98%;
+    --card: 225 15% 14%; /* Slightly lighter card background */
+    --card-foreground: 0 0% 98%;
+    --popover: 225 15% 9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 45 100% 51%; /* Gotham Gold/Yellow */
+    --primary-foreground: 225 15% 9%;
+    --secondary: 225 15% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 225 15% 20%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 225 15% 40%; /* A steel blue accent */
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 225 15% 25%;
+    --input: 225 15% 20%;
+    --ring: 45 100% 51%; /* Gotham Gold/Yellow for rings */
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --radius: 0.5rem;
+    --sidebar-background: 225 15% 9%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 45 100% 51%;
+    --sidebar-primary-foreground: 225 15% 9%;
+    --sidebar-accent: 225 15% 40%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 225 15% 25%;
+    --sidebar-ring: 45 100% 51%;
+  }
+
+  .dark {
+    --background: 225 15% 9%; /* Near-black with a hint of blue */
+    --foreground: 0 0% 98%;
+    --card: 225 15% 14%;
+    --card-foreground: 0 0% 98%;
+    --popover: 225 15% 9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 45 100% 51%; /* Gotham Gold/Yellow */
+    --primary-foreground: 225 15% 9%;
+    --secondary: 225 15% 20%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 225 15% 20%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 225 15% 40%; /* A steel blue accent */
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 225 15% 25%;
+    --input: 225 15% 20%;
+    --ring: 45 100% 51%; /* Gotham Gold/Yellow for rings */
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 225 15% 9%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 45 100% 51%;
+    --sidebar-primary-foreground: 225 15% 9%;
+    --sidebar-accent: 225 15% 40%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 225 15% 25%;
+    --sidebar-ring: 45 100% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+    .tab-button {
+        @apply inline-flex items-center justify-center whitespace-nowrap rounded-sm px-3 py-1.5 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+        @apply text-muted-foreground bg-muted; 
+    }
+    .tab-button.active {
+        @apply bg-background text-foreground shadow-sm;
+    }
+    .tab-content {
+        @apply hidden mt-2 ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2;
+    }
+    .tab-content.active {
+        @apply block;
+    }
+    .input {
+        @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+    }
+    .btn {
+        @apply inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50;
+    }
+    .btn-primary {
+        @apply bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2;
+    }
+    .btn-danger {
+        @apply bg-destructive text-destructive-foreground hover:bg-destructive/90 h-9 px-3;
+    }
+    .card {
+        @apply rounded-lg border bg-card text-card-foreground shadow-sm;
+    }
+}

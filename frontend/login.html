@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - 🦇 GOTHAM ACADEMY OF ETHICAL HACKING 🦇</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="toast.css">
+</head>
+
+<body class="font-body antialiased min-h-screen flex flex-col relative bg-background text-foreground">
+  <div id="toast-container"></div>
+  <div class="relative z-10 flex flex-col min-h-screen">
+    <header
+      class="sticky top-0 z-50 w-full border-b border-primary/20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div class="container flex h-14 items-center">
+        <div class="mr-4 flex items-center">
+          <a href="/" class="flex items-center space-x-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="h-8 w-8 text-primary">
+              <path d="M12 2a9 9 0 0 0-9 9c0 3.9 2.5 7.2 6 8.5V14l-4 4h14l-4-4v5.5c3.5-1.3 6-4.6 6-8.5a9 9 0 0 0-9-9z"
+                fill="currentColor"></path>
+            </svg>
+            <span class="hidden font-bold font-headline sm:inline-block">
+              🦇 GOTHAM ACADEMY OF ETHICAL HACKING 🦇
+            </span>
+          </a>
+        </div>
+        <nav class="hidden flex-1 items-center space-x-4 lg:flex">
+          <a href="/" class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Home</a>
+        </nav>
+        <div class="flex flex-1 items-center justify-end space-x-4">
+          <a href="/login.html"
+            class="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">Login</a>
+        </div>
+      </div>
+    </header>
+    <main class="flex-grow container mx-auto px-4 py-8 flex items-center justify-center">
+      <div class="flex flex-col items-center justify-center space-y-8 w-full">
+        <div class="text-center">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="h-16 w-16 mx-auto text-primary">
+            <path d="M12 2a9 9 0 0 0-9 9c0 3.9 2.5 7.2 6 8.5V14l-4 4h14l-4-4v5.5c3.5-1.3 6-4.6 6-8.5a9 9 0 0 0-9-9z"
+              fill="currentColor"></path>
+          </svg>
+          <h1 class="text-3xl font-bold font-headline mt-4">Welcome Back</h1>
+          <p class="text-muted-foreground mt-2">
+            Enter the shadows to continue your training.
+          </p>
+        </div>
+        <div class="w-full max-w-sm">
+          <div class="w-full max-w-sm border-0 shadow-none">
+            <form id="admin-login-form">
+              <div class="p-6 text-center">
+                <h3 class="font-headline text-2xl">Admin Access</h3>
+              </div>
+              <div class="p-6 space-y-4">
+                <div class="space-y-2">
+                  <label for="admin-email">Admin Email</label>
+                  <input id="admin-email" type="email" required value="batman@gotham" class="input">
+                </div>
+                <div class="space-y-2">
+                  <label for="admin-password">Password</label>
+                  <input id="admin-password" type="password" required placeholder="Enter admin password" class="input">
+                </div>
+              </div>
+              <div class="p-6 flex flex-col gap-4">
+                <button type="button" id="admin-login-btn" class="w-full btn btn-primary">Login as Admin</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="w-full border-t border-primary/20 bg-background">
+      <div class="container flex flex-col items-center justify-center gap-4 py-8 md:h-24 md:flex-row md:py-0">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          class="h-8 w-8 text-primary">
+          <path d="M12 2a9 9 0 0 0-9 9c0 3.9 2.5 7.2 6 8.5V14l-4 4h14l-4-4v5.5c3.5-1.3 6-4.6 6-8.5a9 9 0 0 0-9-9z"
+            fill="currentColor"></path>
+        </svg>
+        <p class="text-center text-sm leading-loose text-muted-foreground md:text-left">
+          © <span id="copyright-year"></span> 🦇 GOTHAM ACADEMY OF ETHICAL HACKING 🦇. All Rights Reserved. Stay in the
+          shadows.
+        </p>
+      </div>
+    </footer>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth.js"></script>
+  <script src="toast.js?v=2"></script>
+  <!-- Embedded Login Logic to bypass cache issues -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log("Login script loaded (INLINE)");
+
+      // Helper to safely show toast if available
+      const safeShowToast = (msg, type) => {
+        if (typeof showToast === 'function') {
+          showToast(msg, type);
+        } else {
+          console.warn("Toast not available:", msg);
+          alert(msg);
+        }
+      };
+
+      // Admin Login Logic
+      const loginButton = document.getElementById('admin-login-btn');
+      if (loginButton) {
+        console.log("Admin login button found");
+        loginButton.addEventListener('click', (e) => {
+          e.preventDefault();
+          console.log("Admin login button clicked");
+
+          const emailInput = document.getElementById('admin-email');
+          const passwordInput = document.getElementById('admin-password');
+          const email = emailInput.value.trim();
+          const password = passwordInput.value.trim();
+
+          const originalText = loginButton.textContent;
+          loginButton.disabled = true;
+          loginButton.textContent = 'Verifying...';
+
+          // Simulate network delay
+          setTimeout(() => {
+            if (email === 'batman@gotham' && password === 'batman1234') {
+              console.log("Credentials match");
+              safeShowToast('Access Granted. Welcome, Batman.', 'success');
+              alert('Access Granted! Redirecting to Admin Panel...');
+              localStorage.setItem('ctf_user', 'batman');
+
+              // Force redirect
+              window.location.replace('/e70642c0568cbb39a5934623d63b8f89.html');
+            } else {
+              console.log("Credentials mismatch: " + email + " / " + password);
+              safeShowToast('Access Denied. Invalid credentials.', 'error');
+              alert('Access Denied. Check credentials: ' + email);
+              loginButton.disabled = false;
+              loginButton.textContent = originalText;
+            }
+          }, 500);
+        });
+      } else {
+        console.error("Admin login button NOT found");
+        alert("Critical Error: Login button not found. Please refresh.");
+      }
+
+      // Dynamic copyright year
+      const yearSpan = document.getElementById('copyright-year');
+      if (yearSpan) {
+        yearSpan.textContent = new Date().getFullYear().toString();
+      }
+    });
+  </script>
+</body>
+
+</html>
